@@ -2,6 +2,7 @@
 
 namespace Ernestdefoe\Syllabus\Tests\integration\api;
 
+use Ernestdefoe\Syllabus\Certificates;
 use Ernestdefoe\Syllabus\Courses;
 use Ernestdefoe\Syllabus\Enrolments;
 use Ernestdefoe\Syllabus\Tests\integration\SyllabusTestCase;
@@ -71,5 +72,82 @@ class ContractReadsTest extends SyllabusTestCase
         // An instructor who lost "Create and teach courses" attaches to nothing.
         $this->database()->table('group_user')->where('user_id', 4)->delete();
         $this->assertSame([], $titles($this->user(4)));
+    }
+
+    /** @return list<int> */
+    private function ids(\Illuminate\Database\Query\Builder $subquery): array
+    {
+        return $this->database()->table('syllabus_courses')->whereIn('id', $subquery)->orderBy('id')->pluck('id')->map(fn ($id) => (int) $id)->all();
+    }
+
+    private function oneQuery(callable $run): void
+    {
+        $this->database()->enableQueryLog();
+        $this->database()->flushQueryLog();
+        $run();
+        $this->assertCount(1, $this->database()->getQueryLog());
+    }
+
+    #[Test]
+    public function certificates_course_ids_for_lists_only_courses_the_member_graduated_from(): void
+    {
+        $done = $this->course(['title' => 'Done']);
+        $doneLesson = $this->lesson($done['id']);
+        $started = $this->course(['title' => 'Started']);
+        $this->lesson($started['id']);
+        $this->enrol($done['id']);
+        $this->enrol($started['id']);
+        $this->complete($doneLesson['id']);
+
+        $certificates = $this->app()->getContainer()->make(Certificates::class);
+        $graduate = $this->user(2);
+        $this->assertSame([$done['id']], $this->ids($certificates->courseIdsFor($graduate)), 'graduate');
+        $this->assertSame([], $this->ids($certificates->courseIdsFor($this->user(3))), 'member without certificates');
+        $this->assertSame([], $this->ids($certificates->courseIdsFor($this->user(1))), 'admin without certificates');
+        $this->assertSame([], $this->ids($certificates->courseIdsFor(new Guest())), 'guest');
+
+        // One query for the caller's list.
+        $subquery = $certificates->courseIdsFor($graduate);
+        $this->oneQuery(fn () => $this->ids($subquery));
+
+        // A certificate outlives a deleted course, but matches no course any more.
+        $this->json('DELETE', '/api/syllabus/courses/'.$done['id'], 1);
+        $this->assertSame(1, $this->database()->table('syllabus_certificates')->count());
+        $this->assertSame([], $this->ids($certificates->courseIdsFor($graduate)));
+    }
+
+    #[Test]
+    public function visible_ids_to_follows_the_course_visibility_rule(): void
+    {
+        $published = $this->course(['title' => 'Published'], 4);
+        $draft = $this->course(['title' => 'Draft', 'status' => 'draft'], 4);
+
+        $courses = $this->app()->getContainer()->make(Courses::class);
+        $both = [$published['id'], $draft['id']];
+        $this->assertSame([$published['id']], $this->ids($courses->visibleIdsTo(new Guest())), 'guest');
+        $this->assertSame([$published['id']], $this->ids($courses->visibleIdsTo($this->user(2))), 'member');
+        $this->assertSame($both, $this->ids($courses->visibleIdsTo($this->user(4))), 'its instructor sees the draft');
+        $this->assertSame([$published['id']], $this->ids($courses->visibleIdsTo($this->user(5))), 'another instructor');
+        $this->assertSame($both, $this->ids($courses->visibleIdsTo($this->user(6))), 'manager');
+        $this->assertSame($both, $this->ids($courses->visibleIdsTo($this->user(1))), 'admin');
+
+        // Building it reads the viewer's permissions (cached on the user); the caller's list is then one query.
+        $subquery = $courses->visibleIdsTo($this->user(2));
+        $this->oneQuery(fn () => $this->ids($subquery));
+    }
+
+    #[Test]
+    public function labels_give_titles_and_slugs_and_respect_the_viewer_when_given(): void
+    {
+        $published = $this->course(['title' => 'Baking Bread'], 4);
+        $draft = $this->course(['title' => 'Secret Draft', 'status' => 'draft'], 4);
+
+        $courses = $this->app()->getContainer()->make(Courses::class);
+        $ids = [$published['id'], $draft['id'], 99999, 0, -3];
+        $this->assertSame([$published['id'] => ['title' => 'Baking Bread', 'slug' => 'baking-bread']], $courses->labels($ids, $this->user(2)));
+        $this->assertSame([$published['id'] => ['title' => 'Baking Bread', 'slug' => 'baking-bread']], $courses->labels($ids, new Guest()));
+        $this->assertCount(2, $courses->labels($ids, $this->user(4)));
+        $this->assertCount(2, $courses->labels($ids));
+        $this->assertSame([], $courses->labels([]));
     }
 }

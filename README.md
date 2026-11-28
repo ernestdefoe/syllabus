@@ -156,6 +156,35 @@ Two reads for extensions that tie their own content to courses (Brainstorm uses 
 
 - **`Ernestdefoe\Syllabus\Courses::attachableBy(User $user, int $limit = 50): array`** returns the published courses the user may attach something to, as `[['id' => 4, 'title' => '…'], …]`, ordered by title, at most `$limit` (1–100). These are the courses they teach and may edit (owner or co-instructor with "Create and teach courses"), or every published course for course managers and admins. Members and guests get `[]`.
 
+### Certificates, visible courses and labels
+
+Three more reads, for extensions that show or gate things by course (Testimonials uses them for course reviews). Resolve each class from the container. Their signatures and results are stable.
+
+- **`Ernestdefoe\Syllabus\Certificates::courseIdsFor(User $user): Illuminate\Database\Query\Builder`** returns a one-column query (`course_id`) of the courses the member holds a certificate for, to use as a subquery. A guest matches no rows. Certificates never expire and are never revoked.
+- **`Ernestdefoe\Syllabus\Courses::visibleIdsTo(User $user): Illuminate\Database\Query\Builder`** returns a one-column query (`id`) of the courses the viewer may open, by Syllabus's own rule: published courses for anyone with "View courses", plus the drafts an instructor teaches; every course for course managers; none without "View courses".
+- **`Ernestdefoe\Syllabus\Courses::labels(array $ids, ?User $actor = null): array`** returns `[id => ['title' => '…', 'slug' => '…']]` for up to 500 ids, leaving out unknown ones. Pass the viewer as `$actor` to keep only courses they may open; without it, filter the ids yourself first (with `visibleIdsTo`). Link to a course with the forum route **`syllabus.course`** and `id` set to `{id}-{slug}`; that route name is stable.
+
+```php
+$reviews->whereIn('course_id', resolve(\Ernestdefoe\Syllabus\Courses::class)->visibleIdsTo($actor));
+```
+
+### Course page sections
+
+The course page builds its main column and its sidebar from ItemLists, so an extension can add a section without replacing the page. The item names and priorities below are stable; the page is loaded on demand, so extend it by module name:
+
+```js
+import { extend } from 'flarum/common/extend';
+
+extend('ext:ernestdefoe/syllabus/forum/pages/CoursePage', 'contentItems', function (items, course) {
+  items.add('reviews', <MyReviews courseId={course.id} />, 60);
+});
+```
+
+- `contentItems(course)`: `description` (100), `skills` (80), `outline` (50).
+- `sidebarItems(course)`: `enrol` (100), `facts` (90), `instructors` (80), `actions` (70), `leave` (60), `back` (50).
+
+`course` is the page's course object (`id`, `slug`, `title`, `me` when the viewer is enrolled, `certificateCode` when they finished it, and the rest of what the page shows).
+
 ### What a member earned
 
 `GET /api/syllabus/users/{id}/achievements`, or from PHP, `resolve(\Ernestdefoe\Syllabus\Achievements::class)->forMember($member, $actor)`:

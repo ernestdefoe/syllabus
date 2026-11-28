@@ -3,6 +3,7 @@
 namespace Ernestdefoe\Syllabus;
 
 use Flarum\User\User;
+use Illuminate\Database\Query\Builder;
 
 /**
  * Courses as other extensions see them. Part of Syllabus's public contract
@@ -12,6 +13,42 @@ use Flarum\User\User;
 class Courses
 {
     public const ATTACHABLE_LIMIT = 100;
+    public const LABELS_LIMIT = 500;
+
+    /**
+     * The ids of the courses a viewer may open, as a query (one column, `id`)
+     * to use as a subquery. The rule is Syllabus's own: anyone who may view
+     * courses sees published ones; instructors also see the drafts they teach;
+     * course managers see all of them; someone without "View courses" sees none.
+     */
+    public function visibleIdsTo(User $user): Builder
+    {
+        return Course::query()->visibleTo($user)->select('id')->toBase();
+    }
+
+    /**
+     * Titles and slugs for course ids, for labels and links (the forum route
+     * is `syllabus.course`, with the id and slug as `{id}-{slug}`). Pass the
+     * viewer as $actor to keep only courses they may open; without one, every
+     * existing course of the ids is labelled, so filter the ids yourself first
+     * (with visibleIdsTo). Unknown ids are left out; at most 500 ids.
+     *
+     * @param list<int> $ids
+     * @return array<int, array{title: string, slug: string}>
+     */
+    public function labels(array $ids, ?User $actor = null): array
+    {
+        $ids = array_slice(array_values(array_unique(array_filter(array_map('intval', $ids), fn ($id) => $id > 0))), 0, self::LABELS_LIMIT);
+        if (! $ids) {
+            return [];
+        }
+
+        $query = $actor ? Course::query()->visibleTo($actor) : Course::query();
+
+        return $query->whereIn('id', $ids)->get(['id', 'title', 'slug'])
+            ->mapWithKeys(fn (Course $course) => [(int) $course->id => ['title' => (string) $course->title, 'slug' => (string) $course->slug]])
+            ->all();
+    }
 
     /**
      * The published courses a user may attach something to (a quiz, a
