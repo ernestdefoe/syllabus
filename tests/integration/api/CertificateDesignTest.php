@@ -219,7 +219,7 @@ class CertificateDesignTest extends SyllabusTestCase
         $svg = $this->send($this->request('GET', "/api/syllabus/certificates/$code/svg"));
         $this->assertSame(200, $svg->getStatusCode());
         $this->assertStringStartsWith('image/svg+xml', $svg->getHeaderLine('Content-Type'));
-        $this->assertStringContainsString("sandbox", $svg->getHeaderLine('Content-Security-Policy'));
+        $this->assertStringContainsString('sandbox', $svg->getHeaderLine('Content-Security-Policy'));
         $this->assertStringContainsString('>编程入门</text>', (string) $svg->getBody());
         $this->assertStringNotContainsString('verification page', (string) $svg->getBody());
     }

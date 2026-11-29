@@ -41,6 +41,7 @@ class RichText
         } catch (\Throwable $e) {
             // Never let a formatter hiccup take the page down: show the text, and log why.
             $this->log->warning('Syllabus: could not render a course or lesson text: '.$e->getMessage());
+
             return '<p>'.nl2br(e(strip_tags($stored))).'</p>';
         }
     }

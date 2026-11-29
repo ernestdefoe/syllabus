@@ -68,6 +68,7 @@ class Images
         }
 
         [$width, $height] = self::BOX[$kind];
+
         try {
             $image = $this->images->read($tmp);
             $image->scaleDown($width, $height);

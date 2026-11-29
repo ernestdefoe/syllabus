@@ -3,8 +3,8 @@
 namespace Ernestdefoe\Syllabus\Content;
 
 use Ernestdefoe\Syllabus\Certificate;
-use Flarum\Frontend\Document;
 use Ernestdefoe\Syllabus\Certificates\Drawing;
+use Flarum\Frontend\Document;
 use Illuminate\Support\Arr;
 use Psr\Http\Message\ServerRequestInterface as Request;
 use Symfony\Contracts\Translation\TranslatorInterface;

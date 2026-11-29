@@ -9,7 +9,7 @@ use Illuminate\Database\Query\Builder;
  * Who holds a certificate where. Part of Syllabus's public contract (see the
  * README): other extensions may resolve this class and call its methods, and
  * their signatures and results are stable. (The Certificates\ namespace next
- * to it holds the certificate designer; this class is only the read.)
+ * to it holds the certificate designer; this class is only the read.).
  */
 class Certificates
 {
