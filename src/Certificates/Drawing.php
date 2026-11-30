@@ -25,7 +25,8 @@ class Drawing
         private Renderer $renderer,
         private SettingsRepositoryInterface $settings,
         private TranslatorInterface $translator,
-        private UrlGenerator $url
+        private UrlGenerator $url,
+        private IssueDate $issueDate
     ) {
     }
 
@@ -140,7 +141,7 @@ class Drawing
     {
         $t = fn (string $key, array $params = []) => $this->translator->trans('ernestdefoe-syllabus.forum.certificate.'.$key, $params);
         $forum = (string) $this->settings->get('forum_title');
-        $date = $issued->copy()->locale($this->translator->getLocale())->isoFormat('LL');
+        $date = $this->issueDate->of($issued);
 
         $custom = trim((string) $this->settings->get('ernestdefoe-syllabus.certificate_text'));
         $text = $custom !== ''

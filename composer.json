@@ -41,7 +41,8 @@
         "flarum/tags": "Put each lesson's discussion in a tag of your choice.",
         "ernestdefoe/kiosk": "Sell a course: members who buy a Kiosk product get into it.",
         "fof/forum-widgets-core": "Show the Courses widget in FoF Forum Widgets.",
-        "ernestdefoe/bespoke": "Show the Courses widget in Bespoke's widget areas."
+        "ernestdefoe/bespoke": "Show the Courses widget in Bespoke's widget areas.",
+        "ernestdefoe/astrolabe": "Certificate dates and durations in the forum's calendar and digits"
     },
     "autoload": {
         "psr-4": {
@@ -68,7 +69,8 @@
                 "flarum/tags",
                 "ernestdefoe/kiosk",
                 "fof/forum-widgets-core",
-                "ernestdefoe/bespoke"
+                "ernestdefoe/bespoke",
+                "ernestdefoe/astrolabe"
             ]
         }
     },
@@ -98,5 +100,8 @@
         "analyse:phpstan": "Run static analysis"
     },
     "minimum-stability": "beta",
-    "prefer-stable": true
+    "prefer-stable": true,
+    "conflict": {
+        "ernestdefoe/astrolabe": "<1.1"
+    }
 }

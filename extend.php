@@ -137,5 +137,9 @@ return [
         ])
         ->whenExtensionEnabled('ernestdefoe-brainstorm', fn () => [
             (new Extend\Event())->listen(\ErnestDefoe\Brainstorm\Event\AttemptFinished::class, CompleteQuizLessons::class),
+        ])
+        // The certificate's date in the forum's calendar and digits; durations follow through Astrolabe's translator.
+        ->whenExtensionEnabled('ernestdefoe-astrolabe', fn () => [
+            (new Extend\ServiceProvider())->register(\Ernestdefoe\Syllabus\Astrolabe\AstrolabeServiceProvider::class),
         ]),
 ];
