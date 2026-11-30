@@ -3,8 +3,8 @@
 namespace Ernestdefoe\Syllabus\Astrolabe;
 
 use Carbon\Carbon;
-use Ernestdefoe\Syllabus\Certificates\IssueDate;
 use ErnestDefoe\Astrolabe\Formatter;
+use Ernestdefoe\Syllabus\Certificates\IssueDate;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
 /**
