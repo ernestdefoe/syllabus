@@ -96,11 +96,11 @@ class Access
      */
     public static function bought(User $actor, Course $course): bool
     {
-        if (! class_exists(\Ernestdefoe\Kiosk\Service\Access::class) || ! resolve(\Flarum\Extension\ExtensionManager::class)->isEnabled('ernestdefoe-kiosk')) {
+        if (! class_exists(\ErnestDefoe\Kiosk\Service\Access::class) || ! resolve(\Flarum\Extension\ExtensionManager::class)->isEnabled('ernestdefoe-kiosk')) {
             return false;
         }
 
-        return resolve(\Ernestdefoe\Kiosk\Service\Access::class)->has($actor, 'syllabus-course', $course->id);
+        return resolve(\ErnestDefoe\Kiosk\Service\Access::class)->has($actor, 'syllabus-course', $course->id);
     }
 
     public static function canEnrol(User $actor, Course $course): bool

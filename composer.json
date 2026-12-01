@@ -103,6 +103,7 @@
     "minimum-stability": "beta",
     "prefer-stable": true,
     "conflict": {
+        "ernestdefoe/kiosk": "<1.5.2",
         "ernestdefoe/astrolabe": "<1.1"
     }
 }

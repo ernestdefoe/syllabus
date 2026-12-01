@@ -18,6 +18,6 @@ parameters:
         # Astrolabe's formatter is only there while Astrolabe is enabled (extend.php).
         - src/Astrolabe
     ignoreErrors:
-        - '#Ernestdefoe\\Kiosk\\#'
+        - '#ErnestDefoe\\Kiosk\\#'
     databaseMigrationsPath:
         - migrations

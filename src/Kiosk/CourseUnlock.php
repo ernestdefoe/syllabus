@@ -2,7 +2,7 @@
 
 namespace ErnestDefoe\Syllabus\Kiosk;
 
-use Ernestdefoe\Kiosk\Unlock\UnlockType;
+use ErnestDefoe\Kiosk\Unlock\UnlockType;
 use ErnestDefoe\Syllabus\Course;
 use ErnestDefoe\Syllabus\Progress;
 use Flarum\Http\UrlGenerator;
