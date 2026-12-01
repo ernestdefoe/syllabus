@@ -142,4 +142,10 @@ return [
         ->whenExtensionEnabled('ernestdefoe-astrolabe', fn () => [
             (new Extend\ServiceProvider())->register(\ErnestDefoe\Syllabus\Astrolabe\AstrolabeServiceProvider::class),
         ]),
+
+    // Listeners written for the old Ernestdefoe\Syllabus\ spelling (before 1.6.2) still hear each event once.
+    (new \Flarum\Extend\Event())
+        ->listen(\ErnestDefoe\Syllabus\Event\CourseEnrolled::class, \ErnestDefoe\Syllabus\Listener\OldEventNames::class)
+        ->listen(\ErnestDefoe\Syllabus\Event\CourseCompleted::class, \ErnestDefoe\Syllabus\Listener\OldEventNames::class)
+        ->listen(\ErnestDefoe\Syllabus\Event\CertificateIssued::class, \ErnestDefoe\Syllabus\Listener\OldEventNames::class),
 ];
