@@ -1,13 +1,13 @@
 <?php
 
-namespace Ernestdefoe\Syllabus\Api;
+namespace ErnestDefoe\Syllabus\Api;
 
 use Carbon\Carbon;
-use Ernestdefoe\Syllabus\Access;
-use Ernestdefoe\Syllabus\Course;
-use Ernestdefoe\Syllabus\CourseSaver;
-use Ernestdefoe\Syllabus\Outline;
-use Ernestdefoe\Syllabus\Presenter;
+use ErnestDefoe\Syllabus\Access;
+use ErnestDefoe\Syllabus\Course;
+use ErnestDefoe\Syllabus\CourseSaver;
+use ErnestDefoe\Syllabus\Outline;
+use ErnestDefoe\Syllabus\Presenter;
 use Flarum\Http\RequestUtil;
 use Flarum\User\Exception\PermissionDeniedException;
 use Laminas\Diactoros\Response\JsonResponse;

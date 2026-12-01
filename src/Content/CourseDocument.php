@@ -1,10 +1,10 @@
 <?php
 
-namespace Ernestdefoe\Syllabus\Content;
+namespace ErnestDefoe\Syllabus\Content;
 
-use Ernestdefoe\Syllabus\Course;
-use Ernestdefoe\Syllabus\RichText;
-use Ernestdefoe\Syllabus\Uploads;
+use ErnestDefoe\Syllabus\Course;
+use ErnestDefoe\Syllabus\RichText;
+use ErnestDefoe\Syllabus\Uploads;
 use Flarum\Frontend\Document;
 use Flarum\Http\RequestUtil;
 use Flarum\Http\UrlGenerator;

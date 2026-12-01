@@ -1,6 +1,6 @@
 <?php
 
-namespace Ernestdefoe\Syllabus;
+namespace ErnestDefoe\Syllabus;
 
 use Flarum\Http\SlugManager;
 use Flarum\Http\UrlGenerator;

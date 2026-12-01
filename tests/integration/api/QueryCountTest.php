@@ -1,8 +1,8 @@
 <?php
 
-namespace Ernestdefoe\Syllabus\Tests\integration\api;
+namespace ErnestDefoe\Syllabus\Tests\integration\api;
 
-use Ernestdefoe\Syllabus\Tests\integration\SyllabusTestCase;
+use ErnestDefoe\Syllabus\Tests\integration\SyllabusTestCase;
 use PHPUnit\Framework\Attributes\Test;
 
 /** The catalogue and a course page cost the same number of queries for one item or many. */

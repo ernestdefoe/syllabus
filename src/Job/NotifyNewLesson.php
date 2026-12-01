@@ -1,11 +1,11 @@
 <?php
 
-namespace Ernestdefoe\Syllabus\Job;
+namespace ErnestDefoe\Syllabus\Job;
 
-use Ernestdefoe\Syllabus\Course;
-use Ernestdefoe\Syllabus\Enrolment;
-use Ernestdefoe\Syllabus\Lesson;
-use Ernestdefoe\Syllabus\Notification\NewLessonBlueprint;
+use ErnestDefoe\Syllabus\Course;
+use ErnestDefoe\Syllabus\Enrolment;
+use ErnestDefoe\Syllabus\Lesson;
+use ErnestDefoe\Syllabus\Notification\NewLessonBlueprint;
 use Flarum\Notification\NotificationSyncer;
 use Flarum\Queue\AbstractJob;
 use Flarum\User\User;

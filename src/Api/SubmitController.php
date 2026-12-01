@@ -1,15 +1,15 @@
 <?php
 
-namespace Ernestdefoe\Syllabus\Api;
+namespace ErnestDefoe\Syllabus\Api;
 
 use Carbon\Carbon;
-use Ernestdefoe\Syllabus\Access;
-use Ernestdefoe\Syllabus\Notification\SubmissionReceivedBlueprint;
-use Ernestdefoe\Syllabus\Outline;
-use Ernestdefoe\Syllabus\Presenter;
-use Ernestdefoe\Syllabus\Submission;
-use Ernestdefoe\Syllabus\Upload;
-use Ernestdefoe\Syllabus\Uploads;
+use ErnestDefoe\Syllabus\Access;
+use ErnestDefoe\Syllabus\Notification\SubmissionReceivedBlueprint;
+use ErnestDefoe\Syllabus\Outline;
+use ErnestDefoe\Syllabus\Presenter;
+use ErnestDefoe\Syllabus\Submission;
+use ErnestDefoe\Syllabus\Upload;
+use ErnestDefoe\Syllabus\Uploads;
 use Flarum\Http\RequestUtil;
 use Flarum\Notification\NotificationSyncer;
 use Flarum\Settings\SettingsRepositoryInterface;

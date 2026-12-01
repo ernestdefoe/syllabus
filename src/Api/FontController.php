@@ -1,8 +1,8 @@
 <?php
 
-namespace Ernestdefoe\Syllabus\Api;
+namespace ErnestDefoe\Syllabus\Api;
 
-use Ernestdefoe\Syllabus\Certificates\Fonts;
+use ErnestDefoe\Syllabus\Certificates\Fonts;
 use Illuminate\Contracts\Filesystem\Factory;
 use Illuminate\Support\Arr;
 use Laminas\Diactoros\Response;

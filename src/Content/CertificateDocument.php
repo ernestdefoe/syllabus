@@ -1,9 +1,9 @@
 <?php
 
-namespace Ernestdefoe\Syllabus\Content;
+namespace ErnestDefoe\Syllabus\Content;
 
-use Ernestdefoe\Syllabus\Certificate;
-use Ernestdefoe\Syllabus\Certificates\Drawing;
+use ErnestDefoe\Syllabus\Certificate;
+use ErnestDefoe\Syllabus\Certificates\Drawing;
 use Flarum\Frontend\Document;
 use Illuminate\Support\Arr;
 use Psr\Http\Message\ServerRequestInterface as Request;

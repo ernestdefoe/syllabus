@@ -1,6 +1,6 @@
 <?php
 
-namespace Ernestdefoe\Syllabus\Certificates;
+namespace ErnestDefoe\Syllabus\Certificates;
 
 /**
  * The certificate fonts, all bundled (OFL, except DejaVu's own free licence):

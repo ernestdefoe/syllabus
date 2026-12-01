@@ -1,6 +1,6 @@
 <?php
 
-namespace Ernestdefoe\Syllabus;
+namespace ErnestDefoe\Syllabus;
 
 use Carbon\Carbon;
 use Flarum\Extension\ExtensionManager;

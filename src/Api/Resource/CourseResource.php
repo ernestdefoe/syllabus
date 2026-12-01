@@ -1,8 +1,8 @@
 <?php
 
-namespace Ernestdefoe\Syllabus\Api\Resource;
+namespace ErnestDefoe\Syllabus\Api\Resource;
 
-use Ernestdefoe\Syllabus\Course;
+use ErnestDefoe\Syllabus\Course;
 use Flarum\Api\Resource\AbstractDatabaseResource;
 use Flarum\Api\Schema;
 

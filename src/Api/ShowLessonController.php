@@ -1,12 +1,12 @@
 <?php
 
-namespace Ernestdefoe\Syllabus\Api;
+namespace ErnestDefoe\Syllabus\Api;
 
-use Ernestdefoe\Syllabus\Brainstorm;
-use Ernestdefoe\Syllabus\Outline;
-use Ernestdefoe\Syllabus\Presenter;
-use Ernestdefoe\Syllabus\Progress;
-use Ernestdefoe\Syllabus\Submission;
+use ErnestDefoe\Syllabus\Brainstorm;
+use ErnestDefoe\Syllabus\Outline;
+use ErnestDefoe\Syllabus\Presenter;
+use ErnestDefoe\Syllabus\Progress;
+use ErnestDefoe\Syllabus\Submission;
 use Flarum\Discussion\Discussion;
 use Flarum\Http\RequestUtil;
 use Laminas\Diactoros\Response\JsonResponse;

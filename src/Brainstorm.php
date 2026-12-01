@@ -1,6 +1,6 @@
 <?php
 
-namespace Ernestdefoe\Syllabus;
+namespace ErnestDefoe\Syllabus;
 
 use ErnestDefoe\Brainstorm\Access as QuizAccess;
 use ErnestDefoe\Brainstorm\Quiz;

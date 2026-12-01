@@ -1,12 +1,12 @@
 <?php
 
-namespace Ernestdefoe\Syllabus;
+namespace ErnestDefoe\Syllabus;
 
 use Carbon\Carbon;
-use Ernestdefoe\Syllabus\Event\CertificateIssued;
-use Ernestdefoe\Syllabus\Event\CourseCompleted;
-use Ernestdefoe\Syllabus\Event\CourseEnrolled;
-use Ernestdefoe\Syllabus\Notification\CourseCompletedBlueprint;
+use ErnestDefoe\Syllabus\Event\CertificateIssued;
+use ErnestDefoe\Syllabus\Event\CourseCompleted;
+use ErnestDefoe\Syllabus\Event\CourseEnrolled;
+use ErnestDefoe\Syllabus\Notification\CourseCompletedBlueprint;
 use Flarum\Extension\ExtensionManager;
 use Flarum\Notification\NotificationSyncer;
 use Flarum\User\User;

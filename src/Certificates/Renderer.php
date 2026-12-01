@@ -1,6 +1,6 @@
 <?php
 
-namespace Ernestdefoe\Syllabus\Certificates;
+namespace ErnestDefoe\Syllabus\Certificates;
 
 /**
  * A certificate, A4 landscape, from one Layout and two painters: a JPEG

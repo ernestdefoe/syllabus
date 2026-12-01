@@ -1,11 +1,11 @@
 <?php
 
-namespace Ernestdefoe\Syllabus\Api;
+namespace ErnestDefoe\Syllabus\Api;
 
-use Ernestdefoe\Syllabus\Enrolment;
-use Ernestdefoe\Syllabus\Outline;
-use Ernestdefoe\Syllabus\Presenter;
-use Ernestdefoe\Syllabus\Progress;
+use ErnestDefoe\Syllabus\Enrolment;
+use ErnestDefoe\Syllabus\Outline;
+use ErnestDefoe\Syllabus\Presenter;
+use ErnestDefoe\Syllabus\Progress;
 use Flarum\Http\RequestUtil;
 use Flarum\User\Exception\PermissionDeniedException;
 use Laminas\Diactoros\Response\JsonResponse;

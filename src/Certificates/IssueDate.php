@@ -1,6 +1,6 @@
 <?php
 
-namespace Ernestdefoe\Syllabus\Certificates;
+namespace ErnestDefoe\Syllabus\Certificates;
 
 use Carbon\Carbon;
 use Symfony\Contracts\Translation\TranslatorInterface;

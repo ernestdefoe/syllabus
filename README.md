@@ -132,15 +132,15 @@ Listen with `Extend\Event` inside `Extend\Conditional()->whenExtensionEnabled('e
 
 | Event | Properties | When |
 | --- | --- | --- |
-| `Ernestdefoe\Syllabus\Event\CourseEnrolled` | `User $user`, `Course $course` | An enrollment is created: the member enrolled, or bought the course through Kiosk. Once per enrollment; a member who leaves and enrolls again is a new enrollment. |
-| `Ernestdefoe\Syllabus\Event\CourseCompleted` | `User $user`, `Course $course` | The member completed every counted lesson. Once per member and course, ever. |
-| `Ernestdefoe\Syllabus\Event\CertificateIssued` | `User $user`, `Course $course`, `Certificate $certificate` | Right after `CourseCompleted`. `$certificate->code` is the verification code, `$certificate->skills` the skills it was issued with. |
+| `ErnestDefoe\Syllabus\Event\CourseEnrolled` | `User $user`, `Course $course` | An enrollment is created: the member enrolled, or bought the course through Kiosk. Once per enrollment; a member who leaves and enrolls again is a new enrollment. |
+| `ErnestDefoe\Syllabus\Event\CourseCompleted` | `User $user`, `Course $course` | The member completed every counted lesson. Once per member and course, ever. |
+| `ErnestDefoe\Syllabus\Event\CertificateIssued` | `User $user`, `Course $course`, `Certificate $certificate` | Right after `CourseCompleted`. `$certificate->code` is the verification code, `$certificate->skills` the skills it was issued with. |
 
 Certificates and completions are never revoked, so there are no revocation events.
 
 ```php
 (new Extend\Conditional())->whenExtensionEnabled('ernestdefoe-syllabus', fn () => [
-    (new Extend\Event())->listen(\Ernestdefoe\Syllabus\Event\CertificateIssued::class, AwardForCertificate::class),
+    (new Extend\Event())->listen(\ErnestDefoe\Syllabus\Event\CertificateIssued::class, AwardForCertificate::class),
 ]),
 ```
 
@@ -148,24 +148,24 @@ Certificates and completions are never revoked, so there are no revocation event
 
 Two reads for extensions that tie their own content to courses (Brainstorm uses them for course-only quizzes). Resolve each class from the container. Their signatures and results are stable.
 
-- **`Ernestdefoe\Syllabus\Enrolments::courseIdsFor(User $user): Illuminate\Database\Query\Builder`** returns a one-column query (`course_id`) of the courses the member is enrolled in, made to be used as a subquery, so your own visibility check stays one query. A guest matches no rows. It answers "is enrolled", not "may open": paid and group access stay the course's own rule.
+- **`ErnestDefoe\Syllabus\Enrolments::courseIdsFor(User $user): Illuminate\Database\Query\Builder`** returns a one-column query (`course_id`) of the courses the member is enrolled in, made to be used as a subquery, so your own visibility check stays one query. A guest matches no rows. It answers "is enrolled", not "may open": paid and group access stay the course's own rule.
 
   ```php
-  $query->whereIn('syllabus_course_id', resolve(\Ernestdefoe\Syllabus\Enrolments::class)->courseIdsFor($actor));
+  $query->whereIn('syllabus_course_id', resolve(\ErnestDefoe\Syllabus\Enrolments::class)->courseIdsFor($actor));
   ```
 
-- **`Ernestdefoe\Syllabus\Courses::attachableBy(User $user, int $limit = 50): array`** returns the published courses the user may attach something to, as `[['id' => 4, 'title' => '…'], …]`, ordered by title, at most `$limit` (1–100). These are the courses they teach and may edit (owner or co-instructor with "Create and teach courses"), or every published course for course managers and admins. Members and guests get `[]`.
+- **`ErnestDefoe\Syllabus\Courses::attachableBy(User $user, int $limit = 50): array`** returns the published courses the user may attach something to, as `[['id' => 4, 'title' => '…'], …]`, ordered by title, at most `$limit` (1–100). These are the courses they teach and may edit (owner or co-instructor with "Create and teach courses"), or every published course for course managers and admins. Members and guests get `[]`.
 
 ### Certificates, visible courses and labels
 
 Three more reads, for extensions that show or gate things by course (Testimonials uses them for course reviews). Resolve each class from the container. Their signatures and results are stable.
 
-- **`Ernestdefoe\Syllabus\Certificates::courseIdsFor(User $user): Illuminate\Database\Query\Builder`** returns a one-column query (`course_id`) of the courses the member holds a certificate for, to use as a subquery. A guest matches no rows. Certificates never expire and are never revoked.
-- **`Ernestdefoe\Syllabus\Courses::visibleIdsTo(User $user): Illuminate\Database\Query\Builder`** returns a one-column query (`id`) of the courses the viewer may open, by Syllabus's own rule: published courses for anyone with "View courses", plus the drafts an instructor teaches; every course for course managers; none without "View courses".
-- **`Ernestdefoe\Syllabus\Courses::labels(array $ids, ?User $actor = null): array`** returns `[id => ['title' => '…', 'slug' => '…']]` for up to 500 ids, leaving out unknown ones. Pass the viewer as `$actor` to keep only courses they may open; without it, filter the ids yourself first (with `visibleIdsTo`). Link to a course with the forum route **`syllabus.course`** and `id` set to `{id}-{slug}`; that route name is stable.
+- **`ErnestDefoe\Syllabus\Certificates::courseIdsFor(User $user): Illuminate\Database\Query\Builder`** returns a one-column query (`course_id`) of the courses the member holds a certificate for, to use as a subquery. A guest matches no rows. Certificates never expire and are never revoked.
+- **`ErnestDefoe\Syllabus\Courses::visibleIdsTo(User $user): Illuminate\Database\Query\Builder`** returns a one-column query (`id`) of the courses the viewer may open, by Syllabus's own rule: published courses for anyone with "View courses", plus the drafts an instructor teaches; every course for course managers; none without "View courses".
+- **`ErnestDefoe\Syllabus\Courses::labels(array $ids, ?User $actor = null): array`** returns `[id => ['title' => '…', 'slug' => '…']]` for up to 500 ids, leaving out unknown ones. Pass the viewer as `$actor` to keep only courses they may open; without it, filter the ids yourself first (with `visibleIdsTo`). Link to a course with the forum route **`syllabus.course`** and `id` set to `{id}-{slug}`; that route name is stable.
 
 ```php
-$reviews->whereIn('course_id', resolve(\Ernestdefoe\Syllabus\Courses::class)->visibleIdsTo($actor));
+$reviews->whereIn('course_id', resolve(\ErnestDefoe\Syllabus\Courses::class)->visibleIdsTo($actor));
 ```
 
 ### Course page sections
@@ -187,7 +187,7 @@ extend('ext:ernestdefoe/syllabus/forum/pages/CoursePage', 'contentItems', functi
 
 ### What a member earned
 
-`GET /api/syllabus/users/{id}/achievements`, or from PHP, `resolve(\Ernestdefoe\Syllabus\Achievements::class)->forMember($member, $actor)`:
+`GET /api/syllabus/users/{id}/achievements`, or from PHP, `resolve(\ErnestDefoe\Syllabus\Achievements::class)->forMember($member, $actor)`:
 
 ```json
 {

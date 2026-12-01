@@ -1,11 +1,11 @@
 <?php
 
-namespace Ernestdefoe\Syllabus\Api;
+namespace ErnestDefoe\Syllabus\Api;
 
-use Ernestdefoe\Syllabus\Brainstorm;
-use Ernestdefoe\Syllabus\Enrolment;
-use Ernestdefoe\Syllabus\Outline;
-use Ernestdefoe\Syllabus\Presenter;
+use ErnestDefoe\Syllabus\Brainstorm;
+use ErnestDefoe\Syllabus\Enrolment;
+use ErnestDefoe\Syllabus\Outline;
+use ErnestDefoe\Syllabus\Presenter;
 use Flarum\Http\RequestUtil;
 use Illuminate\Database\ConnectionInterface;
 use Illuminate\Support\Arr;

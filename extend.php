@@ -10,11 +10,11 @@
  * as a dated fact, and issues a certificate with a public verification code.
  */
 
-use Ernestdefoe\Syllabus\Api;
-use Ernestdefoe\Syllabus\Content\CertificateDocument;
-use Ernestdefoe\Syllabus\Content\CourseDocument;
-use Ernestdefoe\Syllabus\Listener\CompleteQuizLessons;
-use Ernestdefoe\Syllabus\Notification;
+use ErnestDefoe\Syllabus\Api;
+use ErnestDefoe\Syllabus\Content\CertificateDocument;
+use ErnestDefoe\Syllabus\Content\CourseDocument;
+use ErnestDefoe\Syllabus\Listener\CompleteQuizLessons;
+use ErnestDefoe\Syllabus\Notification;
 use Flarum\Api\Resource\ForumResource;
 use Flarum\Extend;
 use Flarum\Foundation\Paths;
@@ -133,13 +133,13 @@ return [
     (new Extend\Conditional())
         // Sell courses through Kiosk; see Kiosk\CourseUnlock.
         ->whenExtensionEnabled('ernestdefoe-kiosk', fn () => [
-            new \Ernestdefoe\Kiosk\Extend\UnlockType('syllabus-course', \Ernestdefoe\Syllabus\Kiosk\CourseUnlock::class),
+            new \Ernestdefoe\Kiosk\Extend\UnlockType('syllabus-course', \ErnestDefoe\Syllabus\Kiosk\CourseUnlock::class),
         ])
         ->whenExtensionEnabled('ernestdefoe-brainstorm', fn () => [
             (new Extend\Event())->listen(\ErnestDefoe\Brainstorm\Event\AttemptFinished::class, CompleteQuizLessons::class),
         ])
         // The certificate's date in the forum's calendar and digits; durations follow through Astrolabe's translator.
         ->whenExtensionEnabled('ernestdefoe-astrolabe', fn () => [
-            (new Extend\ServiceProvider())->register(\Ernestdefoe\Syllabus\Astrolabe\AstrolabeServiceProvider::class),
+            (new Extend\ServiceProvider())->register(\ErnestDefoe\Syllabus\Astrolabe\AstrolabeServiceProvider::class),
         ]),
 ];

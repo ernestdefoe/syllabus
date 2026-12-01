@@ -1,10 +1,10 @@
 <?php
 
-namespace Ernestdefoe\Syllabus\Api;
+namespace ErnestDefoe\Syllabus\Api;
 
 use Carbon\Carbon;
-use Ernestdefoe\Syllabus\Access;
-use Ernestdefoe\Syllabus\Category;
+use ErnestDefoe\Syllabus\Access;
+use ErnestDefoe\Syllabus\Category;
 use Flarum\Http\RequestUtil;
 use Flarum\User\Exception\PermissionDeniedException;
 use Illuminate\Database\ConnectionInterface;

@@ -1,12 +1,12 @@
 <?php
 
-namespace Ernestdefoe\Syllabus\Listener;
+namespace ErnestDefoe\Syllabus\Listener;
 
 use ErnestDefoe\Brainstorm\Event\AttemptFinished;
-use Ernestdefoe\Syllabus\Enrolment;
-use Ernestdefoe\Syllabus\Lesson;
-use Ernestdefoe\Syllabus\Outline;
-use Ernestdefoe\Syllabus\Progress;
+use ErnestDefoe\Syllabus\Enrolment;
+use ErnestDefoe\Syllabus\Lesson;
+use ErnestDefoe\Syllabus\Outline;
+use ErnestDefoe\Syllabus\Progress;
 
 /**
  * Passing a Brainstorm quiz completes every quiz lesson built on it in the

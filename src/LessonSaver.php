@@ -1,9 +1,9 @@
 <?php
 
-namespace Ernestdefoe\Syllabus;
+namespace ErnestDefoe\Syllabus;
 
 use Carbon\Carbon;
-use Ernestdefoe\Syllabus\Job\NotifyNewLesson;
+use ErnestDefoe\Syllabus\Job\NotifyNewLesson;
 use Flarum\Foundation\ValidationException;
 use Flarum\User\User;
 use Illuminate\Contracts\Queue\Queue;

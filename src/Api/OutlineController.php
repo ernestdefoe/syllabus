@@ -1,11 +1,11 @@
 <?php
 
-namespace Ernestdefoe\Syllabus\Api;
+namespace ErnestDefoe\Syllabus\Api;
 
-use Ernestdefoe\Syllabus\Lesson;
-use Ernestdefoe\Syllabus\Outline;
-use Ernestdefoe\Syllabus\Presenter;
-use Ernestdefoe\Syllabus\Section;
+use ErnestDefoe\Syllabus\Lesson;
+use ErnestDefoe\Syllabus\Outline;
+use ErnestDefoe\Syllabus\Presenter;
+use ErnestDefoe\Syllabus\Section;
 use Flarum\Http\RequestUtil;
 use Illuminate\Database\ConnectionInterface;
 use Laminas\Diactoros\Response\JsonResponse;

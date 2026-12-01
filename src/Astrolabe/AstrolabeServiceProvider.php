@@ -1,8 +1,8 @@
 <?php
 
-namespace Ernestdefoe\Syllabus\Astrolabe;
+namespace ErnestDefoe\Syllabus\Astrolabe;
 
-use Ernestdefoe\Syllabus\Certificates\IssueDate;
+use ErnestDefoe\Syllabus\Certificates\IssueDate;
 use Flarum\Foundation\AbstractServiceProvider;
 
 /** Registered only while Astrolabe is enabled (extend.php), so its classes are there. */

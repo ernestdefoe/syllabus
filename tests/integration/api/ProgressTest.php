@@ -1,8 +1,8 @@
 <?php
 
-namespace Ernestdefoe\Syllabus\Tests\integration\api;
+namespace ErnestDefoe\Syllabus\Tests\integration\api;
 
-use Ernestdefoe\Syllabus\Tests\integration\SyllabusTestCase;
+use ErnestDefoe\Syllabus\Tests\integration\SyllabusTestCase;
 use PHPUnit\Framework\Attributes\Test;
 
 class ProgressTest extends SyllabusTestCase

@@ -1,8 +1,8 @@
 <?php
 
-namespace Ernestdefoe\Syllabus\Certificates;
+namespace ErnestDefoe\Syllabus\Certificates;
 
-use Ernestdefoe\Syllabus\Course;
+use ErnestDefoe\Syllabus\Course;
 use Flarum\Settings\SettingsRepositoryInterface;
 
 /**

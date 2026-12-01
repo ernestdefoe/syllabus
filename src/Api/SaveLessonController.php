@@ -1,10 +1,10 @@
 <?php
 
-namespace Ernestdefoe\Syllabus\Api;
+namespace ErnestDefoe\Syllabus\Api;
 
-use Ernestdefoe\Syllabus\LessonSaver;
-use Ernestdefoe\Syllabus\Outline;
-use Ernestdefoe\Syllabus\Presenter;
+use ErnestDefoe\Syllabus\LessonSaver;
+use ErnestDefoe\Syllabus\Outline;
+use ErnestDefoe\Syllabus\Presenter;
 use Flarum\Discussion\Discussion;
 use Flarum\Http\RequestUtil;
 use Laminas\Diactoros\Response\JsonResponse;

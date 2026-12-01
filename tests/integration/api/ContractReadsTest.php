@@ -1,11 +1,11 @@
 <?php
 
-namespace Ernestdefoe\Syllabus\Tests\integration\api;
+namespace ErnestDefoe\Syllabus\Tests\integration\api;
 
-use Ernestdefoe\Syllabus\Certificates;
-use Ernestdefoe\Syllabus\Courses;
-use Ernestdefoe\Syllabus\Enrolments;
-use Ernestdefoe\Syllabus\Tests\integration\SyllabusTestCase;
+use ErnestDefoe\Syllabus\Certificates;
+use ErnestDefoe\Syllabus\Courses;
+use ErnestDefoe\Syllabus\Enrolments;
+use ErnestDefoe\Syllabus\Tests\integration\SyllabusTestCase;
 use Flarum\User\Guest;
 use Flarum\User\User;
 use PHPUnit\Framework\Attributes\Test;

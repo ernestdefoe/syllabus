@@ -1,6 +1,6 @@
 <?php
 
-namespace Ernestdefoe\Syllabus\Certificates;
+namespace ErnestDefoe\Syllabus\Certificates;
 
 /**
  * The four certificate templates, laid out once on a 2400 × 1697 grid (A4

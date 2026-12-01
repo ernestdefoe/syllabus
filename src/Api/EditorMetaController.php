@@ -1,11 +1,11 @@
 <?php
 
-namespace Ernestdefoe\Syllabus\Api;
+namespace ErnestDefoe\Syllabus\Api;
 
-use Ernestdefoe\Syllabus\Access;
-use Ernestdefoe\Syllabus\Brainstorm;
-use Ernestdefoe\Syllabus\Category;
-use Ernestdefoe\Syllabus\Uploads;
+use ErnestDefoe\Syllabus\Access;
+use ErnestDefoe\Syllabus\Brainstorm;
+use ErnestDefoe\Syllabus\Category;
+use ErnestDefoe\Syllabus\Uploads;
 use Flarum\Extension\ExtensionManager;
 use Flarum\Group\Group;
 use Flarum\Http\RequestUtil;

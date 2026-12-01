@@ -1,6 +1,6 @@
 <?php
 
-namespace Ernestdefoe\Syllabus\Certificates;
+namespace ErnestDefoe\Syllabus\Certificates;
 
 use Flarum\Foundation\ValidationException;
 use Illuminate\Contracts\Filesystem\Factory;

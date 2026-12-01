@@ -1,8 +1,8 @@
 <?php
 
-namespace Ernestdefoe\Syllabus\Event;
+namespace ErnestDefoe\Syllabus\Event;
 
-use Ernestdefoe\Syllabus\Course;
+use ErnestDefoe\Syllabus\Course;
 use Flarum\User\User;
 
 /**

@@ -1,12 +1,12 @@
 <?php
 
-namespace Ernestdefoe\Syllabus\Tests\integration\api;
+namespace ErnestDefoe\Syllabus\Tests\integration\api;
 
-use Ernestdefoe\Syllabus\Certificates\Design;
-use Ernestdefoe\Syllabus\Certificates\Renderer;
-use Ernestdefoe\Syllabus\Certificates\Shaper;
-use Ernestdefoe\Syllabus\Course;
-use Ernestdefoe\Syllabus\Tests\integration\SyllabusTestCase;
+use ErnestDefoe\Syllabus\Certificates\Design;
+use ErnestDefoe\Syllabus\Certificates\Renderer;
+use ErnestDefoe\Syllabus\Certificates\Shaper;
+use ErnestDefoe\Syllabus\Course;
+use ErnestDefoe\Syllabus\Tests\integration\SyllabusTestCase;
 use PHPUnit\Framework\Attributes\Test;
 use Psr\Http\Message\ResponseInterface;
 
@@ -232,8 +232,8 @@ class CertificateDesignTest extends SyllabusTestCase
             'verify' => 'Verify', 'seal1' => 'Course', 'seal2' => 'Certificate', 'unsupported' => '(shown on the verification page)'];
         foreach (Design::TEMPLATES as $template) {
             $design = ['template' => $template, 'signerName' => 'Ernest Defoe', 'signerTitle' => 'Lead instructor'];
-            $ops = (new \Ernestdefoe\Syllabus\Certificates\Layout())->build($design, [], $words, false);
-            $svg = (new \Ernestdefoe\Syllabus\Certificates\SvgPainter())->paint($ops, [], fn ($f) => "/fonts/$f", 'label');
+            $ops = (new \ErnestDefoe\Syllabus\Certificates\Layout())->build($design, [], $words, false);
+            $svg = (new \ErnestDefoe\Syllabus\Certificates\SvgPainter())->paint($ops, [], fn ($f) => "/fonts/$f", 'label');
             $doc = new \DOMDocument();
             $this->assertTrue($doc->loadXML($svg), "$template: well-formed SVG");
 

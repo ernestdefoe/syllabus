@@ -1,9 +1,9 @@
 <?php
 
-namespace Ernestdefoe\Syllabus\Notification;
+namespace ErnestDefoe\Syllabus\Notification;
 
-use Ernestdefoe\Syllabus\Course;
-use Ernestdefoe\Syllabus\Submission;
+use ErnestDefoe\Syllabus\Course;
+use ErnestDefoe\Syllabus\Submission;
 use Flarum\Database\AbstractModel;
 use Flarum\Locale\TranslatorInterface;
 use Flarum\Notification\AlertableInterface;

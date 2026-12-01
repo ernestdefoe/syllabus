@@ -1,13 +1,13 @@
 <?php
 
-namespace Ernestdefoe\Syllabus\Api;
+namespace ErnestDefoe\Syllabus\Api;
 
-use Ernestdefoe\Syllabus\Access;
-use Ernestdefoe\Syllabus\Course;
-use Ernestdefoe\Syllabus\Outline;
-use Ernestdefoe\Syllabus\Submission;
-use Ernestdefoe\Syllabus\Upload;
-use Ernestdefoe\Syllabus\Uploads;
+use ErnestDefoe\Syllabus\Access;
+use ErnestDefoe\Syllabus\Course;
+use ErnestDefoe\Syllabus\Outline;
+use ErnestDefoe\Syllabus\Submission;
+use ErnestDefoe\Syllabus\Upload;
+use ErnestDefoe\Syllabus\Uploads;
 use Flarum\Http\RequestUtil;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;

@@ -1,6 +1,6 @@
 <?php
 
-namespace Ernestdefoe\Syllabus;
+namespace ErnestDefoe\Syllabus;
 
 /**
  * A lesson's video address, reduced to a provider and an id. Only YouTube and

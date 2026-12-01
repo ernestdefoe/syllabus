@@ -1,9 +1,9 @@
 <?php
 
-namespace Ernestdefoe\Syllabus\Api;
+namespace ErnestDefoe\Syllabus\Api;
 
-use Ernestdefoe\Syllabus\Certificate;
-use Ernestdefoe\Syllabus\Certificates\Drawing;
+use ErnestDefoe\Syllabus\Certificate;
+use ErnestDefoe\Syllabus\Certificates\Drawing;
 use Illuminate\Support\Arr;
 use Laminas\Diactoros\Response;
 use Laminas\Diactoros\Response\EmptyResponse;

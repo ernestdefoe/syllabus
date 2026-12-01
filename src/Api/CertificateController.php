@@ -1,10 +1,10 @@
 <?php
 
-namespace Ernestdefoe\Syllabus\Api;
+namespace ErnestDefoe\Syllabus\Api;
 
-use Ernestdefoe\Syllabus\Certificate;
-use Ernestdefoe\Syllabus\Certificates\Drawing;
-use Ernestdefoe\Syllabus\Course;
+use ErnestDefoe\Syllabus\Certificate;
+use ErnestDefoe\Syllabus\Certificates\Drawing;
+use ErnestDefoe\Syllabus\Course;
 use Flarum\Http\RequestUtil;
 use Flarum\Http\UrlGenerator;
 use Illuminate\Support\Arr;

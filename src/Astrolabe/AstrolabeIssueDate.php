@@ -1,10 +1,10 @@
 <?php
 
-namespace Ernestdefoe\Syllabus\Astrolabe;
+namespace ErnestDefoe\Syllabus\Astrolabe;
 
 use Carbon\Carbon;
 use ErnestDefoe\Astrolabe\Formatter;
-use Ernestdefoe\Syllabus\Certificates\IssueDate;
+use ErnestDefoe\Syllabus\Certificates\IssueDate;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
 /**

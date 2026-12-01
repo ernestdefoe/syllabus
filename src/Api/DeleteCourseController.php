@@ -1,11 +1,11 @@
 <?php
 
-namespace Ernestdefoe\Syllabus\Api;
+namespace ErnestDefoe\Syllabus\Api;
 
-use Ernestdefoe\Syllabus\Certificates\Design;
-use Ernestdefoe\Syllabus\Certificates\Images;
-use Ernestdefoe\Syllabus\Upload;
-use Ernestdefoe\Syllabus\Uploads;
+use ErnestDefoe\Syllabus\Certificates\Design;
+use ErnestDefoe\Syllabus\Certificates\Images;
+use ErnestDefoe\Syllabus\Upload;
+use ErnestDefoe\Syllabus\Uploads;
 use Flarum\Http\RequestUtil;
 use Laminas\Diactoros\Response\EmptyResponse;
 use Psr\Http\Message\ResponseInterface;

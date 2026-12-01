@@ -1,9 +1,9 @@
 <?php
 
-namespace Ernestdefoe\Syllabus\Api;
+namespace ErnestDefoe\Syllabus\Api;
 
-use Ernestdefoe\Syllabus\Outline;
-use Ernestdefoe\Syllabus\Progress;
+use ErnestDefoe\Syllabus\Outline;
+use ErnestDefoe\Syllabus\Progress;
 use Flarum\Http\RequestUtil;
 use Flarum\User\Exception\PermissionDeniedException;
 use Laminas\Diactoros\Response\JsonResponse;

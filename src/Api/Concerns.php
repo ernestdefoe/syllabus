@@ -1,10 +1,10 @@
 <?php
 
-namespace Ernestdefoe\Syllabus\Api;
+namespace ErnestDefoe\Syllabus\Api;
 
-use Ernestdefoe\Syllabus\Access;
-use Ernestdefoe\Syllabus\Course;
-use Ernestdefoe\Syllabus\Lesson;
+use ErnestDefoe\Syllabus\Access;
+use ErnestDefoe\Syllabus\Course;
+use ErnestDefoe\Syllabus\Lesson;
 use Flarum\Foundation\ValidationException;
 use Flarum\User\Exception\PermissionDeniedException;
 use Flarum\User\User;

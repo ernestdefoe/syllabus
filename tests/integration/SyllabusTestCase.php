@@ -1,6 +1,6 @@
 <?php
 
-namespace Ernestdefoe\Syllabus\Tests\integration;
+namespace ErnestDefoe\Syllabus\Tests\integration;
 
 use Flarum\Group\Group;
 use Flarum\Testing\integration\RetrievesAuthorizedUsers;

@@ -1,10 +1,10 @@
 <?php
 
-namespace Ernestdefoe\Syllabus\Api;
+namespace ErnestDefoe\Syllabus\Api;
 
-use Ernestdefoe\Syllabus\Access;
-use Ernestdefoe\Syllabus\Brainstorm;
-use Ernestdefoe\Syllabus\Uploads;
+use ErnestDefoe\Syllabus\Access;
+use ErnestDefoe\Syllabus\Brainstorm;
+use ErnestDefoe\Syllabus\Uploads;
 use Flarum\Api\Context;
 use Flarum\Api\Schema;
 

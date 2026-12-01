@@ -1,10 +1,10 @@
 <?php
 
-namespace Ernestdefoe\Syllabus\Kiosk;
+namespace ErnestDefoe\Syllabus\Kiosk;
 
 use Ernestdefoe\Kiosk\Unlock\UnlockType;
-use Ernestdefoe\Syllabus\Course;
-use Ernestdefoe\Syllabus\Progress;
+use ErnestDefoe\Syllabus\Course;
+use ErnestDefoe\Syllabus\Progress;
 use Flarum\Http\UrlGenerator;
 use Flarum\User\User;
 use Psr\Log\LoggerInterface;

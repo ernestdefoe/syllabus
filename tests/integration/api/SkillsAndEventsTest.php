@@ -1,11 +1,11 @@
 <?php
 
-namespace Ernestdefoe\Syllabus\Tests\integration\api;
+namespace ErnestDefoe\Syllabus\Tests\integration\api;
 
-use Ernestdefoe\Syllabus\Event\CertificateIssued;
-use Ernestdefoe\Syllabus\Event\CourseCompleted;
-use Ernestdefoe\Syllabus\Event\CourseEnrolled;
-use Ernestdefoe\Syllabus\Tests\integration\SyllabusTestCase;
+use ErnestDefoe\Syllabus\Event\CertificateIssued;
+use ErnestDefoe\Syllabus\Event\CourseCompleted;
+use ErnestDefoe\Syllabus\Event\CourseEnrolled;
+use ErnestDefoe\Syllabus\Tests\integration\SyllabusTestCase;
 use Illuminate\Contracts\Events\Dispatcher;
 use PHPUnit\Framework\Attributes\Test;
 

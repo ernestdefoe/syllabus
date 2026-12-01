@@ -1,14 +1,14 @@
 <?php
 
-namespace Ernestdefoe\Syllabus\Api;
+namespace ErnestDefoe\Syllabus\Api;
 
 use Carbon\Carbon;
-use Ernestdefoe\Syllabus\Access;
-use Ernestdefoe\Syllabus\Course;
-use Ernestdefoe\Syllabus\Notification\AssignmentReviewedBlueprint;
-use Ernestdefoe\Syllabus\Presenter;
-use Ernestdefoe\Syllabus\Progress;
-use Ernestdefoe\Syllabus\Submission;
+use ErnestDefoe\Syllabus\Access;
+use ErnestDefoe\Syllabus\Course;
+use ErnestDefoe\Syllabus\Notification\AssignmentReviewedBlueprint;
+use ErnestDefoe\Syllabus\Presenter;
+use ErnestDefoe\Syllabus\Progress;
+use ErnestDefoe\Syllabus\Submission;
 use Flarum\Http\RequestUtil;
 use Flarum\Notification\NotificationSyncer;
 use Flarum\User\Exception\PermissionDeniedException;

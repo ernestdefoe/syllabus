@@ -1,10 +1,10 @@
 <?php
 
-namespace Ernestdefoe\Syllabus\Api;
+namespace ErnestDefoe\Syllabus\Api;
 
-use Ernestdefoe\Syllabus\Certificates\Design;
-use Ernestdefoe\Syllabus\Certificates\Images;
-use Ernestdefoe\Syllabus\Course;
+use ErnestDefoe\Syllabus\Certificates\Design;
+use ErnestDefoe\Syllabus\Certificates\Images;
+use ErnestDefoe\Syllabus\Course;
 use Flarum\Http\RequestUtil;
 use Illuminate\Support\Arr;
 use Laminas\Diactoros\Response\JsonResponse;

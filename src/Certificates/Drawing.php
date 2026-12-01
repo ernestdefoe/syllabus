@@ -1,10 +1,10 @@
 <?php
 
-namespace Ernestdefoe\Syllabus\Certificates;
+namespace ErnestDefoe\Syllabus\Certificates;
 
 use Carbon\Carbon;
-use Ernestdefoe\Syllabus\Certificate;
-use Ernestdefoe\Syllabus\Course;
+use ErnestDefoe\Syllabus\Certificate;
+use ErnestDefoe\Syllabus\Course;
 use Flarum\Http\UrlGenerator;
 use Flarum\Settings\SettingsRepositoryInterface;
 use Flarum\User\User;
