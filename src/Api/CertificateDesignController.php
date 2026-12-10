@@ -2,6 +2,7 @@
 
 namespace ErnestDefoe\Syllabus\Api;
 
+use ErnestDefoe\Syllabus\Certificates\CustomFonts;
 use ErnestDefoe\Syllabus\Certificates\Design;
 use ErnestDefoe\Syllabus\Certificates\Images;
 use ErnestDefoe\Syllabus\Course;
@@ -27,7 +28,7 @@ class CertificateDesignController implements RequestHandlerInterface
 {
     use Concerns;
 
-    public function __construct(private Design $design, private Images $images)
+    public function __construct(private Design $design, private Images $images, private CustomFonts $fonts)
     {
     }
 
@@ -46,11 +47,15 @@ class CertificateDesignController implements RequestHandlerInterface
 
         if ($kind === '') {
             if ($request->getMethod() === 'PATCH') {
-                $stored = array_filter(array_merge($stored, $this->design->text($this->body($request))), fn ($v) => $v !== '');
+                $body = $this->body($request);
+                $stored = array_filter(array_merge($stored, $this->design->text($body)), fn ($v) => $v !== '');
                 $this->design->saveForum($stored);
+                if (isset($body['fontTemplates']) && is_array($body['fontTemplates'])) {
+                    $this->fonts->choose($body['fontTemplates']);
+                }
             }
 
-            return $this->answer($stored);
+            return new JsonResponse(['data' => $this->design->editable($stored) + $this->fonts->editable()]);
         }
 
         $old = $stored[$kind] ?? null;

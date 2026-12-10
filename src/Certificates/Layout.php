@@ -29,11 +29,13 @@ class Layout
     private array $ops = [];
     /** The text column's width in left-aligned templates: right-to-left lines align to its right edge. */
     private float $col = 0;
+    /** The admin's font for this template (a CustomFonts entry), or null. */
+    private ?array $custom = null;
     /** @var array<string, array{0: int, 1: int}> image sizes by key */
     private array $sizes = [];
 
     /**
-     * @param array{template: string, signerName: string, signerTitle: string} $design
+     * @param array{template: string, signerName: string, signerTitle: string, font?: ?array<string, mixed>} $design
      * @param array<string, ?string> $images raw bytes for logo, background, signature
      * @param array<string, string> $words
      * @param bool $forImage the server image: text GD can't draw is replaced by $words['unsupported']
@@ -43,6 +45,7 @@ class Layout
     {
         $this->ops = [];
         $this->sizes = [];
+        $this->custom = $design['font'] ?? null;
         foreach (['logo', 'signature', 'background'] as $key) {
             $size = ($images[$key] ?? '') !== '' ? @getimagesizefromstring((string) $images[$key]) : false;
             if ($size && $size[0] > 0 && $size[1] > 0) {
@@ -286,7 +289,7 @@ class Layout
     /** One line, shrunk until it fits the width. */
     private function fitted(string $text, string $font, float $size, float $min, float $x, float $y, float $maxWidth, string $color, string $align): void
     {
-        while ($size > $min && self::width($text, $font, $size) > $maxWidth) {
+        while ($size > $min && $this->measure($text, $font, $size) > $maxWidth) {
             $size -= 2;
         }
         $this->text($this->clip($text, $font, $size, $maxWidth), $font, $size, $x, $y, $color, $align, $maxWidth);
@@ -329,7 +332,7 @@ class Layout
         $line = '';
         foreach (explode(' ', $text) as $word) {
             $try = $line === '' ? $word : "$line $word";
-            if ($line !== '' && self::width($try, $font, $size) > $limit) {
+            if ($line !== '' && $this->measure($try, $font, $size) > $limit) {
                 $lines[] = $line;
                 $line = $word;
             } else {
@@ -351,7 +354,7 @@ class Layout
             return;
         }
         $chars = mb_str_split($text);
-        $widths = array_map(fn ($c) => self::width($c, $font, $size), $chars);
+        $widths = array_map(fn ($c) => $this->measure($c, $font, $size), $chars);
         $total = array_sum($widths) + $tracking * max(0, count($chars) - 1);
         $left = $align === 'center' ? $x - $total / 2 : $x;
         foreach ($chars as $i => $char) {
@@ -366,7 +369,7 @@ class Layout
     private function rotated(string $text, string $font, float $size, float $x, float $y, string $color, float $tracking, float $maxLength): void
     {
         if (self::joins($text)) {
-            while ($size > 20 && self::width($text, $font, $size) > $maxLength) {
+            while ($size > 20 && $this->measure($text, $font, $size) > $maxLength) {
                 $size -= 2;
             }
             $this->text($text, $font, $size, $x, $y, $color, 'left', 0, 90);
@@ -375,7 +378,7 @@ class Layout
         }
         $chars = mb_str_split($text);
         do {
-            $widths = array_map(fn ($c) => self::width($c, $font, $size), $chars);
+            $widths = array_map(fn ($c) => $this->measure($c, $font, $size), $chars);
             $total = array_sum($widths) + $tracking * max(0, count($chars) - 1);
             $size -= 2;
         } while ($total > $maxLength && $size > 20);
@@ -392,11 +395,11 @@ class Layout
     /** Cuts a line to the width, ending in "…" when it had to. */
     private function clip(string $text, string $font, float $size, float $limit): string
     {
-        if (self::width($text, $font, $size) <= $limit) {
+        if ($this->measure($text, $font, $size) <= $limit) {
             return $text;
         }
         $chars = mb_str_split(rtrim($text, '…'));
-        while ($chars && self::width(implode('', $chars).'…', $font, $size) > $limit) {
+        while ($chars && $this->measure(implode('', $chars).'…', $font, $size) > $limit) {
             array_pop($chars);
         }
 
@@ -409,10 +412,16 @@ class Layout
         return Shaper::visual($text) !== $text || Shaper::unsupported($text);
     }
 
-    /** A line's width in grid pixels, measured with the font GD draws it with. */
-    public static function width(string $text, string $font, float $size): float
+    /** A line's width in grid pixels, with this certificate's fonts. */
+    private function measure(string $text, string $font, float $size): float
     {
-        $box = imagettfbbox($size * 0.75, 0, Fonts::file($text, $font), Shaper::visual($text));
+        return self::width($text, $font, $size, $this->custom);
+    }
+
+    /** A line's width in grid pixels, measured with the font GD draws it with (an admin's font included). */
+    public static function width(string $text, string $font, float $size, ?array $custom = null): float
+    {
+        $box = imagettfbbox($size * 0.75, 0, Fonts::file($text, $font, $custom), Shaper::visual($text));
 
         return $box ? (float) (max($box[2], $box[4]) - min($box[0], $box[6])) : 0.0;
     }

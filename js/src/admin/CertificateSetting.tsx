@@ -45,7 +45,12 @@ export default class CertificateSetting extends Component {
   save() {
     const design = this.design!;
     this.saving = true;
-    saveForumDesign({ template: design.template, signerName: design.signerName, signerTitle: design.signerTitle }).then(
+    saveForumDesign({
+      template: design.template,
+      signerName: design.signerName,
+      signerTitle: design.signerTitle,
+      fontTemplates: design.fontTemplates || {},
+    }).then(
       ({ data }) => {
         this.saving = false;
         this.dirty = false;

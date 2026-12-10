@@ -14,13 +14,17 @@ namespace ErnestDefoe\Syllabus\Certificates;
  */
 class SvgPainter
 {
+    private ?array $custom = null;
+
     /**
      * @param list<array<int, mixed>> $ops
      * @param array<string, ?string> $images raw bytes by key
      * @param callable(string): string $fontUrl a web font file name to its address
+     * @param array<string, mixed>|null $custom the admin's font for this template (a CustomFonts entry)
      */
-    public function paint(array $ops, array $images, callable $fontUrl, string $label): string
+    public function paint(array $ops, array $images, callable $fontUrl, string $label, ?array $custom = null): string
     {
+        $this->custom = $custom;
         $body = '';
         $faces = [];
         $arabic = false;
@@ -45,6 +49,11 @@ class SvgPainter
             [$family, $weight, $style, $file] = Fonts::WEB[$font];
             $css .= "@font-face{font-family:$family;font-weight:$weight;font-style:$style;font-display:block;src:url('".$this->attr($fontUrl($file))."') format('woff2')}";
         }
+        if ($custom) {
+            // Declared at the normal weight only, so bold text still reads bold (synthesized).
+            $format = ['woff2' => 'woff2', 'ttf' => 'truetype', 'otf' => 'opentype'][$custom['format']];
+            $css .= "@font-face{font-family:SylCustom;font-display:block;src:url('".$this->attr($fontUrl('custom-'.$custom['id']))."') format('$format')}";
+        }
         if ($arabic) {
             [$family, $file, $range] = Fonts::ARABIC;
             $css .= "@font-face{font-family:$family;font-weight:100 900;font-display:block;src:url('".$this->attr($fontUrl($file))."') format('woff2');unicode-range:$range}";
@@ -59,8 +68,8 @@ class SvgPainter
         [$family, $weight, $style] = Fonts::WEB[$font];
         $generic = str_starts_with($font, 'Lato') ? 'sans-serif' : 'serif';
         $attrs = sprintf(
-            'x="%s" y="%s" font-family="%s, SylVazirmatn, %s" font-weight="%d" font-style="%s" font-size="%s" fill="%s"',
-            $this->n($x), $this->n($y), $family, $generic, $weight, $style, $this->n($size), $color
+            'x="%s" y="%s" font-family="%s%s, SylVazirmatn, %s" font-weight="%d" font-style="%s" font-size="%s" fill="%s"',
+            $this->n($x), $this->n($y), $this->custom ? 'SylCustom, ' : '', $family, $generic, $weight, $style, $this->n($size), $color
         );
         // Layout's anchor reads left to right; in a right-to-left line the start is on the right.
         if (Shaper::isRtl($text)) {

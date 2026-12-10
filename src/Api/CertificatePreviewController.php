@@ -37,7 +37,7 @@ class CertificatePreviewController implements RequestHandlerInterface
             $actor->assertAdmin();
         }
 
-        $draft = array_intersect_key($request->getQueryParams(), array_flip(['template', 'signerName', 'signerTitle']));
+        $draft = array_intersect_key($request->getQueryParams(), array_flip(['template', 'signerName', 'signerTitle', 'font']));
         $scope = $course ? 'course' : 'forum';
         if (($request->getQueryParams()['format'] ?? '') === 'svg') {
             return CertificateSvgController::svg($this->drawing->preview($course, $draft, $actor, $scope, true), ['Cache-Control' => 'private, no-store']);

@@ -101,6 +101,17 @@ export interface CertificateDesign {
   hasLogo: boolean;
   hasBackground: boolean;
   hasSignature: boolean;
+  /** The forum's font library and each template's font (the admin page only). */
+  fonts?: CertificateFont[];
+  fontTemplates?: Record<string, string>;
+}
+
+export interface CertificateFont {
+  id: string;
+  name: string;
+  format: 'woff2' | 'ttf' | 'otf';
+  size: number;
+  drawsShareImage: boolean;
 }
 
 export const CERTIFICATE_TEMPLATES = ['classic', 'modern', 'minimal', 'academic'];
@@ -308,8 +319,22 @@ export const uploadDesignImage = (kind: string, file: File, courseId?: number) =
   form.append('image', file);
   return upload<{ data: CertificateDesign }>(`${designPath(courseId)}/${kind}`, form);
 };
+export const uploadCertificateFont = (file: File) => {
+  const form = new FormData();
+  form.append('font', file);
+  return upload<{ data: Pick<CertificateDesign, 'fonts' | 'fontTemplates'> }>('/certificate-fonts', form);
+};
+export const removeCertificateFont = (id: string) =>
+  call<{ data: Pick<CertificateDesign, 'fonts' | 'fontTemplates'> }>('DELETE', `/certificate-fonts/${id}`);
 export const removeDesignImage = (kind: string, courseId?: number) => call<{ data: CertificateDesign }>('DELETE', `${designPath(courseId)}/${kind}`);
 export const designPreviewUrl = (design: CertificateDesign, courseId: number | undefined) =>
   api(`${designPath(courseId)}/preview`) +
   '?' +
-  new URLSearchParams({ format: 'svg', template: design.template, signerName: design.signerName, signerTitle: design.signerTitle }).toString();
+  new URLSearchParams({
+    format: 'svg',
+    template: design.template,
+    signerName: design.signerName,
+    signerTitle: design.signerTitle,
+    // The admin page tries a font before it is saved; a course uses the forum's.
+    ...(design.fontTemplates ? { font: design.fontTemplates[design.template || 'classic'] || '' } : {}),
+  }).toString();

@@ -12,7 +12,7 @@ namespace ErnestDefoe\Syllabus\Certificates;
 class Renderer
 {
     /** Bump when a template changes, so cached drawings are redrawn. */
-    public const VERSION = 3;
+    public const VERSION = 4;
     public const WIDTH = Layout::WIDTH;
     public const HEIGHT = Layout::HEIGHT;
 
@@ -23,7 +23,7 @@ class Renderer
      */
     public function render(array $design, array $images, array $words, int $width = self::WIDTH): string
     {
-        return (new GdPainter())->paint((new Layout())->build($design, $images, $words, true), $images, $width);
+        return (new GdPainter())->paint((new Layout())->build($design, $images, $words, true), $images, $width, $design['font'] ?? null);
     }
 
     /**
@@ -34,6 +34,6 @@ class Renderer
      */
     public function svg(array $design, array $images, array $words, callable $fontUrl, string $label): string
     {
-        return (new SvgPainter())->paint((new Layout())->build($design, $images, $words, false), $images, $fontUrl, $label);
+        return (new SvgPainter())->paint((new Layout())->build($design, $images, $words, false), $images, $fontUrl, $label, $design['font'] ?? null);
     }
 }

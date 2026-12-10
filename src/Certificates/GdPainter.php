@@ -13,14 +13,17 @@ use GdImage;
 class GdPainter
 {
     private GdImage $im;
+    /** The admin's font for this template (a CustomFonts entry), or null. */
+    private ?array $custom = null;
     private float $s = 1.0;
 
     /**
      * @param list<array<int, mixed>> $ops
      * @param array<string, ?string> $images raw bytes by key
      */
-    public function paint(array $ops, array $images, int $width): string
+    public function paint(array $ops, array $images, int $width, ?array $custom = null): string
     {
+        $this->custom = $custom;
         $width = max(400, min(Layout::WIDTH, $width));
         $this->s = $width / Layout::WIDTH;
         $this->im = imagecreatetruecolor($width, (int) round(Layout::HEIGHT * $this->s));
@@ -48,10 +51,10 @@ class GdPainter
 
     private function text(string $text, string $font, float $size, float $x, float $y, string $anchor, string $color, int $rotate): void
     {
-        $file = Fonts::file($text, $font);
+        $file = Fonts::file($text, $font, $this->custom);
         $pt = $size * $this->s * 0.75;
         $visual = Shaper::visual($text);
-        $width = Layout::width($text, $font, $size) * $this->s;
+        $width = Layout::width($text, $font, $size, $this->custom) * $this->s;
         $left = $this->px($x) - match ($anchor) {
             'middle' => $width / 2,
             'end' => $width,

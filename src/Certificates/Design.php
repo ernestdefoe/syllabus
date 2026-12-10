@@ -15,7 +15,8 @@ use Flarum\Settings\SettingsRepositoryInterface;
  * empty falls back to the forum itself: its logo, and its name as the issuer.
  *
  * Stored designs hold only allow-listed keys: the template's name, two short
- * strings, and the paths of images Images re-encoded on upload.
+ * strings, and the paths of images Images re-encoded on upload. Each
+ * template's font is the forum's choice, kept by CustomFonts.
  */
 class Design
 {
@@ -25,7 +26,7 @@ class Design
     public const IMAGES = ['logo', 'background', 'signature'];
     public const TEXT_MAX = 100;
 
-    public function __construct(private SettingsRepositoryInterface $settings, private Images $images)
+    public function __construct(private SettingsRepositoryInterface $settings, private Images $images, private CustomFonts $fonts)
     {
     }
 
@@ -65,7 +66,7 @@ class Design
      *
      * @param array<string, string> $draft
      * @param 'course'|'forum' $scope
-     * @return array{template: string, signerName: string, signerTitle: string, logo: ?array{disk: string, path: string}, background: ?array{disk: string, path: string}, signature: ?array{disk: string, path: string}}
+     * @return array{template: string, font: ?array<string, mixed>, signerName: string, signerTitle: string, logo: ?array{disk: string, path: string}, background: ?array{disk: string, path: string}, signature: ?array{disk: string, path: string}}
      */
     public function resolve(?Course $course, array $draft = [], string $scope = 'course'): array
     {
@@ -89,8 +90,13 @@ class Design
             $logo = ['disk' => 'flarum-assets', 'path' => $path];
         }
 
+        $template = $pick('template') ?: self::DEFAULT_TEMPLATE;
+        // The preview may try a font before it is saved: a font id, or '' for the template's own.
+        $draftFont = $scope === 'forum' && isset($draft['font']) && is_string($draft['font']) ? $draft['font'] : null;
+
         return [
-            'template' => $pick('template') ?: self::DEFAULT_TEMPLATE,
+            'template' => $template,
+            'font' => $this->fonts->forTemplate($template, $draftFont),
             'signerName' => $pick('signerName') ?: (string) $this->settings->get('forum_title'),
             'signerTitle' => $pick('signerTitle'),
             'logo' => $logo,
