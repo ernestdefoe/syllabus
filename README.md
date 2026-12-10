@@ -222,7 +222,7 @@ Certificates are newest first. A skill appears once per certificate that earned 
 - **A quiz lesson doesn't complete.** Check that the student passed (not just finished) the quiz, and that the lesson is open to them — in a course that unlocks in order, the lessons before it come first. Practice runs by a quiz's own authors never count. Opening the lesson again re-checks.
 - **The widget doesn't show in FoF Forum Widgets.** It is opt-in: open FoF's layout editor, drag "Courses" into a section and save.
 - **The certificate prints with the forum around it.** Use **Print or save as PDF** on the certificate page: it prints the certificate alone, on one landscape A4 page.
-- **A name shows as boxes in a link's preview image.** The page, printout and download use the visitor's own fonts for any script, but the share image draws with the bundled fonts (Latin, Greek, Cyrillic, Hebrew, Arabic and Persian). For other scripts, upload a .ttf or .otf font that covers them and choose it for your template.
+- **A name in Chinese, Thai or another script reads "(shown on the verification page)" in a link preview.** The share image is drawn by the server, which can shape Latin, Greek, Cyrillic, Hebrew, Arabic and Persian only (with the bundled fonts, or your own .ttf or .otf where it covers them). The certificate page, its printout and its download show every script, in your font or the visitor's own.
 - **Text is hard to read on my background.** A background replaces the template's paper and frame and the text is printed on top, so choose a light, quiet image.
 
 ## Links
