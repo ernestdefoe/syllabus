@@ -130,6 +130,7 @@ class CustomFonts
             $id = Str::lower(Str::random(24));
             $path = 'fonts/'.$id.'.'.$format;
             $this->images->disk()->put($path, $bytes);
+
             try {
                 $stored['library'][] = ['id' => $id, 'name' => $name, 'format' => $format, 'path' => $path, 'size' => strlen($bytes), 'covers' => $covers];
                 $this->save($stored);
