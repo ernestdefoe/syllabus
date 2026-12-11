@@ -33,6 +33,7 @@ use Psr\Http\Server\RequestHandlerInterface;
 class SubmissionsController implements RequestHandlerInterface
 {
     use Concerns;
+    use ReportsInvalidInput;
 
     public const PAGE = 20;
 

@@ -5,18 +5,13 @@ namespace ErnestDefoe\Syllabus\Api;
 use ErnestDefoe\Syllabus\Access;
 use ErnestDefoe\Syllabus\Course;
 use ErnestDefoe\Syllabus\Lesson;
-use Flarum\Foundation\ValidationException;
 use Flarum\User\Exception\PermissionDeniedException;
 use Flarum\User\User;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Support\Arr;
 use Psr\Http\Message\ServerRequestInterface;
 
-/**
- * The lookups every controller starts with.
- *
- * @property \Flarum\Locale\TranslatorInterface $translator injected by the controllers that call invalid()
- */
+/** The lookups every controller starts with. */
 trait Concerns
 {
     /** The id in the route, or 0 (not found) for one too big for an id column. */
@@ -74,15 +69,5 @@ trait Concerns
     protected function notFound(): never
     {
         throw new ModelNotFoundException();
-    }
-
-    /**
-     * A controller that calls this injects TranslatorInterface as $translator.
-     *
-     * @param array<string, string> $params
-     */
-    protected function invalid(string $field, string $key, array $params = []): never
-    {
-        throw new ValidationException([$field => $this->translator->trans('ernestdefoe-syllabus.api.'.$key, $params)]);
     }
 }

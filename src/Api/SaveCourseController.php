@@ -20,6 +20,7 @@ use Psr\Http\Server\RequestHandlerInterface;
 class SaveCourseController implements RequestHandlerInterface
 {
     use Concerns;
+    use ReportsInvalidInput;
 
     /** New courses one instructor may start in an hour. */
     public const HOURLY = 10;

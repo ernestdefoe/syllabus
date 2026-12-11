@@ -31,6 +31,7 @@ use Psr\Http\Server\RequestHandlerInterface;
 class SubmitController implements RequestHandlerInterface
 {
     use Concerns;
+    use ReportsInvalidInput;
 
     public const MAX_FILES = 5;
     public const MAX_TEXT = 20000;

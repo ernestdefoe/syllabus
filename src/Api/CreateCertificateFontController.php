@@ -21,6 +21,7 @@ use Psr\Http\Server\RequestHandlerInterface;
 class CreateCertificateFontController implements RequestHandlerInterface
 {
     use Concerns;
+    use ReportsInvalidInput;
 
     public function __construct(private CustomFonts $fonts, protected TranslatorInterface $translator)
     {

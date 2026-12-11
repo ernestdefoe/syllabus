@@ -28,6 +28,7 @@ use Psr\Http\Server\RequestHandlerInterface;
 class CertificateDesignController implements RequestHandlerInterface
 {
     use Concerns;
+    use ReportsInvalidInput;
 
     public function __construct(private Design $design, private Images $images, private CustomFonts $fonts, protected TranslatorInterface $translator)
     {

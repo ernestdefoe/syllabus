@@ -14,6 +14,7 @@ use Psr\Http\Server\RequestHandlerInterface;
 class CoverController implements RequestHandlerInterface
 {
     use Concerns;
+    use ReportsInvalidInput;
 
     public function __construct(private Uploads $uploads, protected TranslatorInterface $translator)
     {

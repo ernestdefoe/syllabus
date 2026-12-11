@@ -26,6 +26,7 @@ use Psr\Http\Server\RequestHandlerInterface;
 class CategoriesController implements RequestHandlerInterface
 {
     use Concerns;
+    use ReportsInvalidInput;
 
     public function __construct(private ConnectionInterface $db, protected TranslatorInterface $translator)
     {
