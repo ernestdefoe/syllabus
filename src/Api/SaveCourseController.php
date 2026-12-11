@@ -9,6 +9,7 @@ use ErnestDefoe\Syllabus\CourseSaver;
 use ErnestDefoe\Syllabus\Outline;
 use ErnestDefoe\Syllabus\Presenter;
 use Flarum\Http\RequestUtil;
+use Flarum\Locale\TranslatorInterface;
 use Flarum\User\Exception\PermissionDeniedException;
 use Laminas\Diactoros\Response\JsonResponse;
 use Psr\Http\Message\ResponseInterface;
@@ -23,7 +24,7 @@ class SaveCourseController implements RequestHandlerInterface
     /** New courses one instructor may start in an hour. */
     public const HOURLY = 10;
 
-    public function __construct(private CourseSaver $saver, private Presenter $presenter, private Outline $outline)
+    public function __construct(private CourseSaver $saver, private Presenter $presenter, private Outline $outline, protected TranslatorInterface $translator)
     {
     }
 

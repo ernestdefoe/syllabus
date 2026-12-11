@@ -4,6 +4,7 @@ namespace ErnestDefoe\Syllabus\Api;
 
 use ErnestDefoe\Syllabus\Certificates\CustomFonts;
 use Flarum\Http\RequestUtil;
+use Flarum\Locale\TranslatorInterface;
 use Illuminate\Support\Arr;
 use Laminas\Diactoros\Response\JsonResponse;
 use Psr\Http\Message\ResponseInterface;
@@ -21,7 +22,7 @@ class CreateCertificateFontController implements RequestHandlerInterface
 {
     use Concerns;
 
-    public function __construct(private CustomFonts $fonts)
+    public function __construct(private CustomFonts $fonts, protected TranslatorInterface $translator)
     {
     }
 

@@ -11,6 +11,7 @@ use ErnestDefoe\Syllabus\Submission;
 use ErnestDefoe\Syllabus\Upload;
 use ErnestDefoe\Syllabus\Uploads;
 use Flarum\Http\RequestUtil;
+use Flarum\Locale\TranslatorInterface;
 use Flarum\Notification\NotificationSyncer;
 use Flarum\Settings\SettingsRepositoryInterface;
 use Flarum\User\Exception\PermissionDeniedException;
@@ -39,7 +40,8 @@ class SubmitController implements RequestHandlerInterface
         private Presenter $presenter,
         private Uploads $uploads,
         private NotificationSyncer $notifications,
-        private SettingsRepositoryInterface $settings
+        private SettingsRepositoryInterface $settings,
+        protected TranslatorInterface $translator
     ) {
     }
 

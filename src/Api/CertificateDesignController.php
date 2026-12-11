@@ -7,6 +7,7 @@ use ErnestDefoe\Syllabus\Certificates\Design;
 use ErnestDefoe\Syllabus\Certificates\Images;
 use ErnestDefoe\Syllabus\Course;
 use Flarum\Http\RequestUtil;
+use Flarum\Locale\TranslatorInterface;
 use Illuminate\Support\Arr;
 use Laminas\Diactoros\Response\JsonResponse;
 use Psr\Http\Message\ResponseInterface;
@@ -28,7 +29,7 @@ class CertificateDesignController implements RequestHandlerInterface
 {
     use Concerns;
 
-    public function __construct(private Design $design, private Images $images, private CustomFonts $fonts)
+    public function __construct(private Design $design, private Images $images, private CustomFonts $fonts, protected TranslatorInterface $translator)
     {
     }
 

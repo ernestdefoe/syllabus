@@ -5,6 +5,7 @@ namespace ErnestDefoe\Syllabus\Api;
 use ErnestDefoe\Syllabus\Upload;
 use ErnestDefoe\Syllabus\Uploads;
 use Flarum\Http\RequestUtil;
+use Flarum\Locale\TranslatorInterface;
 use Laminas\Diactoros\Response\JsonResponse;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
@@ -16,7 +17,7 @@ class VideoController implements RequestHandlerInterface
 {
     use Concerns;
 
-    public function __construct(private Uploads $uploads)
+    public function __construct(private Uploads $uploads, protected TranslatorInterface $translator)
     {
     }
 

@@ -12,7 +12,11 @@ use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Support\Arr;
 use Psr\Http\Message\ServerRequestInterface;
 
-/** The lookups every controller starts with. */
+/**
+ * The lookups every controller starts with.
+ *
+ * @property \Flarum\Locale\TranslatorInterface $translator injected by the controllers that call invalid()
+ */
 trait Concerns
 {
     /** The id in the route, or 0 (not found) for one too big for an id column. */
@@ -72,9 +76,13 @@ trait Concerns
         throw new ModelNotFoundException();
     }
 
-    /** @param array<string, string> $params */
+    /**
+     * A controller that calls this injects TranslatorInterface as $translator.
+     *
+     * @param array<string, string> $params
+     */
     protected function invalid(string $field, string $key, array $params = []): never
     {
-        throw new ValidationException([$field => resolve('translator')->trans('ernestdefoe-syllabus.api.'.$key, $params)]);
+        throw new ValidationException([$field => $this->translator->trans('ernestdefoe-syllabus.api.'.$key, $params)]);
     }
 }

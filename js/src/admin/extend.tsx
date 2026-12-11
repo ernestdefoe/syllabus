@@ -17,6 +17,8 @@ export default [
     .customSetting(() => <CategoriesSetting />, 100)
     .setting(() => ({ setting: key('show_nav'), type: 'boolean', label: t('settings.show_nav') }), 90)
     .customSetting(function (this: any) {
+      // Tags is optional: without it there is no tag to pick.
+      if (!('flarum-tags' in ((window as any).flarum.extensions ?? {}))) return null;
       const tags = (app.store.all('tags') as any[]).filter((tag) => !tag.isChild?.());
       if (!tags.length) return null;
       const options: Record<string, string> = { '': t('settings.no_tag') as unknown as string };

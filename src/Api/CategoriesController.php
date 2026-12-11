@@ -6,6 +6,7 @@ use Carbon\Carbon;
 use ErnestDefoe\Syllabus\Access;
 use ErnestDefoe\Syllabus\Category;
 use Flarum\Http\RequestUtil;
+use Flarum\Locale\TranslatorInterface;
 use Flarum\User\Exception\PermissionDeniedException;
 use Illuminate\Database\ConnectionInterface;
 use Illuminate\Support\Str;
@@ -26,7 +27,7 @@ class CategoriesController implements RequestHandlerInterface
 {
     use Concerns;
 
-    public function __construct(private ConnectionInterface $db)
+    public function __construct(private ConnectionInterface $db, protected TranslatorInterface $translator)
     {
     }
 

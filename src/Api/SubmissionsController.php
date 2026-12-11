@@ -10,6 +10,7 @@ use ErnestDefoe\Syllabus\Presenter;
 use ErnestDefoe\Syllabus\Progress;
 use ErnestDefoe\Syllabus\Submission;
 use Flarum\Http\RequestUtil;
+use Flarum\Locale\TranslatorInterface;
 use Flarum\Notification\NotificationSyncer;
 use Flarum\User\Exception\PermissionDeniedException;
 use Illuminate\Support\Arr;
@@ -35,7 +36,7 @@ class SubmissionsController implements RequestHandlerInterface
 
     public const PAGE = 20;
 
-    public function __construct(private Presenter $presenter, private Progress $progress, private NotificationSyncer $notifications)
+    public function __construct(private Presenter $presenter, private Progress $progress, private NotificationSyncer $notifications, protected TranslatorInterface $translator)
     {
     }
 
