@@ -784,6 +784,30 @@
     border: 0;
     resize: vertical;
   }
+  // Scribe's editor is a box, not a textarea, so `resize` needs a scrolling
+  // overflow to draw its handle (the same rules as Garage's story editor).
+  // With a mouse, drag the corner to make it taller; the text scrolls inside.
+  @media (hover: hover) and (pointer: fine) {
+    .Scribe-editor {
+      height: 220px;
+      overflow: auto;
+    }
+  }
+  // Touch screens draw no handle, so the box grows with the text instead and
+  // the page scrolls. Core gives every FormControl a fixed height.
+  // (Flarum's LESS compiler cannot parse `@media not (…)`: this is its complement.)
+  @media (hover: none), (pointer: coarse), (pointer: none) {
+    .Scribe-editor {
+      height: auto;
+    }
+    .Scribe-editor .ProseMirror {
+      flex: 1 0 auto;
+      overflow: visible;
+    }
+    textarea.TextEditor-editor {
+      field-sizing: content;
+    }
+  }
   .TextEditor-controls {
     position: static;
     display: flex;
