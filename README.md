@@ -18,7 +18,7 @@ Teach inside your community. Build a course out of text, video, assignment and q
 - **Certificates you design.** Finishing a course issues a certificate with the member's name, the course and the date. Choose one of four templates (Classic, Modern, Minimal, Academic), upload a logo, a background and the signer's handwritten signature, and add the signer's name and title. Upload your own fonts and choose one for each template; right-to-left scripts such as Persian and Arabic work on the page, in print and in the download. Set a design for the whole forum, and let each course change any part of it, with a live preview as you go. Members can print it, save it as a PDF or download it as an image, and every certificate has a public verification link that previews the certificate when shared.
 - **An instructor panel on the forum.** Instructors manage their own courses, review assignments, see each student's progress and, with Brainstorm, quiz results — without any admin access. They can add co-instructors.
 - **Paid and members-only courses** through groups, or sold directly with Kiosk (see below).
-- **Notifications** in the bell and by email, each one something members can turn off: an assignment was reviewed, a new lesson is out, a course is complete, and (for instructors) a student handed something in.
+- **Notifications** that members can turn off one by one. "An assignment was reviewed", "a course is complete" and (for instructors) "a student handed something in" go to the bell and by email. "A new lesson is out" goes to the bell only; members who want it by email too tick it in their notification settings. A course can stop new-lesson notifications with **Tell students when a new lesson is published**.
 - **A profile tab** listing what a member is taking and has completed, unless they choose to keep it private.
 - **A widget** — "Continue learning" for members, "Featured courses" for everyone else — for [Bespoke](https://ernestdefoe.online) and [FoF Forum Widgets](https://github.com/FriendsOfFlarum/forum-widgets-core). In FoF Forum Widgets, drag it into a section of the layout editor; it shows nowhere until you do.
 - **A badge** from [FoF Badges](https://github.com/FriendsOfFlarum/badges) when someone completes a course, if you want one.
@@ -74,14 +74,14 @@ php flarum cache:clear
 | --- | --- | --- |
 | View courses | Everyone, guests included | Browse the catalog, read course pages and any free preview lessons. Take it away from guests to keep courses for members. |
 | Enroll in courses | Members | Enroll, read lessons, submit assignments and earn certificates. |
-| Create and teach courses | Moderators | The instructor panel: create courses and manage your own (and the ones you were added to as a co-instructor). Give it to an "Instructors" group to let members teach. |
+| Create and teach courses (instructors) | Moderators | The instructor panel: create courses and manage your own (and the ones you were added to as a co-instructor). Give it to an "Instructors" group to let members teach. |
 | Manage all courses | Moderators | Edit, review and delete any course, feature courses on the catalog, and attach badges. |
 
 Instructors can only edit their own courses. Reviewing a course's assignments and seeing its students is for that course's instructors and for managers.
 
 ## Paid and members-only courses
 
-Each course is open either to **everyone who may enroll**, or **only to members of the groups you choose**. That second setting is how paid courses work: anything that adds a member to a group when they pay unlocks the course for them, and taking them out of the group locks it again (their progress is kept in case they come back).
+Under **Who can enroll**, each course is open either to **Everyone who has permission to enroll**, or to **Only members of these groups**, which you pick. That second setting is how paid courses work: anything that adds a member to a group when they pay unlocks the course for them, and taking them out of the group locks it again (their progress is kept in case they come back).
 
 So to sell a course:
 
@@ -93,7 +93,7 @@ Everyone can still see the course page, so it works as the sales page. Set **Fre
 
 ### Selling with Kiosk
 
-With [Kiosk](https://github.com/ernestdefoe/kiosk) (`composer require ernestdefoe/kiosk`) you can sell a course directly: create a Kiosk product, add the course to it and give it a price. The course switches to **People who buy it**, people who haven't bought it see the product and a Buy button above the lessons, and buying enrolls them. If their access ends later, they keep their progress and certificate, and the lessons lock again until they buy it again. Without Kiosk, a course set to **People who buy it** stays locked.
+With [Kiosk](https://github.com/ernestdefoe/kiosk) (`composer require ernestdefoe/kiosk`) you can sell a course directly: create a Kiosk product, add the course to it and give it a price. The course switches to **People who buy it (sell it from Kiosk)**, people who haven't bought it see the product and a Buy button above the lessons, and buying enrolls them. If their access ends later, they keep their progress and certificate, and the lessons lock again until they buy it again. Without Kiosk, a course set to **People who buy it** stays locked.
 
 ## Brainstorm quizzes
 
@@ -108,12 +108,12 @@ In the admin panel, under Syllabus:
 ![The Syllabus settings page](screenshots/admin-settings.jpg)
 
 - **Course categories** — add, rename, delete and drag into order.
-- **Show "Courses" in the sidebar.**
+- **Show "Courses" in the forum's sidebar.**
 - **Tag for lesson discussions** — where "Ask about this lesson" discussions start, unless a course picks its own. Instructors need permission to start discussions there.
 - **Certificate wording.** It can use `{name}`, `{course}`, `{date}` and `{forum}`.
 - **Certificate design** — the forum's default template, logo, background, signature, signer's name and title, with a live preview. Without a logo of its own, a certificate uses the forum's logo (PNG, JPEG, GIF or WebP; an SVG logo is left off). Instructors can change any part for their own course in the course editor, under **Certificate**; whatever a course leaves empty comes from this default.
 - **Font** (in Certificate design) — upload WOFF2, TrueType (.ttf) or OpenType (.otf) fonts, up to 10 MB each and 20 in all, and choose one for each template. The certificate page, printout and download use it, falling back to the template's own fonts letter by letter for anything it doesn't cover. The share image (a link's preview) can't draw WOFF2: for that, upload a .ttf or .otf, which it uses for the scripts the font fully covers.
-- **Uploads** — the largest assignment file, which file types students may submit, the largest lesson video (0 turns video uploads off and leaves YouTube and Vimeo), and how many assignments a member may submit per hour.
+- Uploads: the largest assignment file, which file types students may submit, the largest lesson video (0 turns video uploads off and leaves YouTube and Vimeo), and how many assignments a member may submit per hour.
 
 ## Uploads and privacy
 
